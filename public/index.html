@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+<title>Conversor de tickets</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="camara-wrap">
+    <video id="video" autoplay muted playsinline></video>
+    <canvas id="canvas" style="display:none;"></canvas>
+
+    <div id="cotizacion-bar">
+      <span id="cotiz-eur">EUR/UYU: --</span>
+      <span id="cotiz-usd">USD/UYU: --</span>
+    </div>
+
+    <button id="btn-cerrar" title="Volver a la cámara en vivo">✕</button>
+
+    <div id="overlay">
+      <div id="estado" class="muted">Iniciando cámara...</div>
+      <div id="conversion-resultado" class="conversion-resultado"></div>
+
+      <button id="btn-congelar" title="Sacar foto de este precio">
+        <span id="icono-congelar">📸</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

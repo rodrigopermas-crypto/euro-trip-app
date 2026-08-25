@@ -1,0 +1,105 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  background: #000;
+  font-family: -apple-system, system-ui, Segoe UI, Roboto, sans-serif;
+  overflow: hidden;
+}
+
+#camara-wrap {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+
+#cotizacion-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-top)) 12px;
+  padding-top: calc(env(safe-area-inset-top) + 10px);
+  background: linear-gradient(rgba(0,0,0,0.6), transparent);
+  color: white;
+  font-size: 13px;
+}
+
+#overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 16px calc(24px + env(safe-area-inset-bottom)) 16px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.75) 40%);
+  color: white;
+  text-align: center;
+}
+
+.muted { opacity: 0.75; font-size: 13px; }
+
+.conversion-resultado { margin-top: 6px; min-height: 70px; }
+.resultado-linea { font-size: 14px; opacity: 0.85; }
+.resultado-monto {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.resultado-monto.secundario {
+  font-size: 24px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+#btn-cerrar {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 10px);
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.55);
+  color: white;
+  font-size: 18px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+#btn-cerrar.visible { display: flex; }
+
+#btn-congelar {
+  display: block;
+  margin: 16px auto 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid white;
+  background: rgba(255,255,255,0.15);
+  font-size: 26px;
+  color: white;
+}
+#btn-congelar.oculto { display: none; }
+
+#overlay.congelado {
+  background: linear-gradient(transparent, rgba(0,0,0,0.85) 30%);
+}
+.etiqueta-congelado {
+  display: inline-block;
+  font-size: 12px;
+  background: rgba(255,255,255,0.15);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}

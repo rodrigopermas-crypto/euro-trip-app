@@ -1,0 +1,13 @@
+{
+  "name": "euro-trip-gastos",
+  "version": "1.0.0",
+  "description": "App para escanear tickets en euros, convertir a UYU/USD con la cotizacion del BCU y llevar un registro de gastos.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
