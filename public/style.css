@@ -48,17 +48,37 @@ html, body {
 
 .muted { opacity: 0.75; font-size: 13px; }
 
-.conversion-resultado { margin-top: 6px; min-height: 70px; }
-.resultado-linea { font-size: 14px; opacity: 0.85; }
-.resultado-monto {
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.15;
-}
+.conversion-resultado { margin-top: 6px; min-height: 90px; }
+.resultado-linea { font-size: 16px; opacity: 0.85; }
+.resultado-monto,
 .resultado-monto.secundario {
-  font-size: 24px;
-  font-weight: 600;
-  opacity: 0.9;
+  font-size: clamp(40px, 12vw, 60px);
+  font-weight: 800;
+  line-height: 1.2;
+  opacity: 1;
+}
+
+#guia {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 38%;
+  height: 18%;
+  border: 3px solid rgba(255,255,255,0.85);
+  border-radius: 12px;
+  box-shadow: 0 0 0 999px rgba(0,0,0,0.35);
+  pointer-events: none;
+}
+#guia::before {
+  content: "Encuadrá el monto acá";
+  position: absolute;
+  top: -28px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: white;
+  font-size: 13px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
 }
 
 #btn-cerrar {
@@ -80,15 +100,21 @@ html, body {
 #btn-cerrar.visible { display: flex; }
 
 #btn-congelar {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin: 16px auto 0 auto;
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  border: 3px solid white;
-  background: rgba(255,255,255,0.15);
-  font-size: 26px;
-  color: white;
+  border: 3px solid #ffd400;
+  background: #000;
+  color: #ffd400;
+}
+#btn-congelar #icono-congelar {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -1px;
 }
 #btn-congelar.oculto { display: none; }
 
