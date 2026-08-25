@@ -81,6 +81,26 @@ html, body {
   text-shadow: 0 1px 3px rgba(0,0,0,0.8);
 }
 
+#canvas {
+  position: absolute;
+  left: 8%;
+  top: 60%;
+  width: 84%;
+  max-height: 60px;
+  border: 2px solid #ffd400;
+  border-radius: 6px;
+  background: #111;
+  z-index: 4;
+}
+#preview-label {
+  position: absolute;
+  left: 8%;
+  top: calc(60% - 20px);
+  color: white;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  z-index: 4;
+}
+
 #btn-cerrar {
   position: absolute;
   top: calc(env(safe-area-inset-top) + 10px);

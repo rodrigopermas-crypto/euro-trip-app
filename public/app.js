@@ -53,12 +53,16 @@ document.addEventListener("visibilitychange", () => {
 async function iniciarCamara() {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: "environment" } },
+      video: {
+        facingMode: { ideal: "environment" },
+        width: { ideal: window.innerWidth },
+        height: { ideal: window.innerHeight },
+      },
       audio: false,
     });
     video.srcObject = stream;
     await video.play();
-    ESTADO.textContent = "Apuntá al ticket...";
+    ESTADO.textContent = "Encuadrá el número dentro del recuadro...";
     setInterval(analizarFrame, INTERVALO_LECTURA_MS);
   } catch (e) {
     ESTADO.textContent =
@@ -72,12 +76,32 @@ async function analizarFrame() {
   if (!video.videoWidth) return;
   procesando = true;
 
-  // Downscale para que el OCR sea rápido en el celular
-  const escala = Math.min(1, 640 / video.videoWidth);
-  canvas.width = video.videoWidth * escala;
-  canvas.height = video.videoHeight * escala;
+  // Mapeamos el recuadro guía (posición en pantalla) a la región
+  // correspondiente dentro de la imagen real de la cámara, para leer
+  // solo ese pedazo y no confundirnos si el ticket tiene varios números.
+  const wrapRect = document.getElementById("camara-wrap").getBoundingClientRect();
+  const guiaRect = document.getElementById("guia").getBoundingClientRect();
+
+  const escalaVideo = Math.max(
+    wrapRect.width / video.videoWidth,
+    wrapRect.height / video.videoHeight
+  );
+  const videoMostradoAncho = video.videoWidth * escalaVideo;
+  const videoMostradoAlto = video.videoHeight * escalaVideo;
+  const offsetX = (wrapRect.width - videoMostradoAncho) / 2;
+  const offsetY = (wrapRect.height - videoMostradoAlto) / 2;
+
+  const srcX = (guiaRect.left - wrapRect.left - offsetX) / escalaVideo;
+  const srcY = (guiaRect.top - wrapRect.top - offsetY) / escalaVideo;
+  const srcW = guiaRect.width / escalaVideo;
+  const srcH = guiaRect.height / escalaVideo;
+
+  // Downscale para que el OCR sea rápido, manteniendo buen detalle
+  const escalaSalida = Math.min(2, 700 / srcW);
+  canvas.width = srcW * escalaSalida;
+  canvas.height = srcH * escalaSalida;
   const ctx = canvas.getContext("2d");
-  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+  ctx.drawImage(video, srcX, srcY, srcW, srcH, 0, 0, canvas.width, canvas.height);
 
   try {
     const { data } = await Tesseract.recognize(canvas, "eng+spa");
@@ -87,7 +111,7 @@ async function analizarFrame() {
       mostrarConversion(monto);
       ESTADO.textContent = "Detectado ✓";
     } else if (ultimoMontoValido === null) {
-      ESTADO.textContent = "Apuntá al ticket...";
+      ESTADO.textContent = "Encuadrá el número dentro del recuadro...";
     }
   } catch (e) {
     // silencioso: seguimos intentando en el próximo frame
@@ -151,7 +175,10 @@ function mostrarConversion(eur) {
 
 // ---------- Botón de foto (congelar) y botón de cerrar ----------
 btnCongelar.addEventListener("click", () => {
-  if (ultimoMontoValido === null) return; // nada detectado todavía, no hay nada que "sacar"
+  if (ultimoMontoValido === null) {
+    ESTADO.textContent = "Todavía no detecté ningún número. Apuntá un poco más y esperá unos segundos.";
+    return;
+  }
   congelado = true;
   OVERLAY.classList.add("congelado");
   btnCongelar.classList.add("oculto");
@@ -167,7 +194,7 @@ btnCerrar.addEventListener("click", () => {
   btnCongelar.classList.remove("oculto");
   btnCerrar.classList.remove("visible");
   RESULTADO.innerHTML = "";
-  ESTADO.textContent = "Apuntá al ticket...";
+  ESTADO.textContent = "Encuadrá el número dentro del recuadro...";
 });
 
 // ---------- Service worker (permite abrir la app sin internet) ----------
