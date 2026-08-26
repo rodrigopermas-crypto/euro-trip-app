@@ -3,7 +3,7 @@
 // Así la app abre instantáneo y offline, y si hay conexión disponible
 // va renovando en silencio los archivos (incluida la librería de OCR).
 
-const CACHE_NAME = "gastos-europa-v1";
+const CACHE_NAME = "gastos-europa-v2";
 const ARCHIVOS_BASE = ["/", "/style.css", "/app.js", "/sw.js"];
 
 self.addEventListener("install", (event) => {

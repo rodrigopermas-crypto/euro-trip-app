@@ -76,30 +76,19 @@ async function analizarFrame() {
   if (!video.videoWidth) return;
   procesando = true;
 
-  // Mapeamos el recuadro guía (posición en pantalla) a la región
-  // correspondiente dentro de la imagen real de la cámara, para leer
-  // solo ese pedazo y no confundirnos si el ticket tiene varios números.
-  const wrapRect = document.getElementById("camara-wrap").getBoundingClientRect();
-  const guiaRect = document.getElementById("guia").getBoundingClientRect();
-
-  const escalaVideo = Math.max(
-    wrapRect.width / video.videoWidth,
-    wrapRect.height / video.videoHeight
-  );
-  const videoMostradoAncho = video.videoWidth * escalaVideo;
-  const videoMostradoAlto = video.videoHeight * escalaVideo;
-  const offsetX = (wrapRect.width - videoMostradoAncho) / 2;
-  const offsetY = (wrapRect.height - videoMostradoAlto) / 2;
-
-  const srcX = (guiaRect.left - wrapRect.left - offsetX) / escalaVideo;
-  const srcY = (guiaRect.top - wrapRect.top - offsetY) / escalaVideo;
-  const srcW = guiaRect.width / escalaVideo;
-  const srcH = guiaRect.height / escalaVideo;
+  // Recortamos siempre la misma zona proporcional del video (coincide con
+  // el recuadro que se ve en pantalla: left 8%, ancho 84%, top 38%, alto 18%).
+  // Pedimos la cámara con una resolución que coincide con la pantalla del
+  // celular, así este recorte por porcentaje queda alineado con lo que se ve.
+  const srcX = video.videoWidth * 0.08;
+  const srcY = video.videoHeight * 0.38;
+  const srcW = video.videoWidth * 0.84;
+  const srcH = video.videoHeight * 0.18;
 
   // Downscale para que el OCR sea rápido, manteniendo buen detalle
   const escalaSalida = Math.min(2, 700 / srcW);
-  canvas.width = srcW * escalaSalida;
-  canvas.height = srcH * escalaSalida;
+  canvas.width = Math.max(1, Math.round(srcW * escalaSalida));
+  canvas.height = Math.max(1, Math.round(srcH * escalaSalida));
   const ctx = canvas.getContext("2d");
   ctx.drawImage(video, srcX, srcY, srcW, srcH, 0, 0, canvas.width, canvas.height);
 
