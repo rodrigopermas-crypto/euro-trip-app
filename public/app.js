@@ -10,6 +10,11 @@ const video = document.getElementById("video");
 const canvas = document.getElementById("canvas");
 const btnCongelar = document.getElementById("btn-congelar");
 const btnCerrar = document.getElementById("btn-cerrar");
+const btnManual = document.getElementById("btn-manual");
+const modalManual = document.getElementById("modal-manual");
+const inputManual = document.getElementById("input-manual");
+const btnModalOk = document.getElementById("btn-modal-ok");
+const btnModalCancelar = document.getElementById("btn-modal-cancelar");
 
 let cotizacion = { eur_uyu: null, usd_uyu: null };
 let procesando = false;
@@ -183,6 +188,38 @@ btnCerrar.addEventListener("click", () => {
   btnCerrar.classList.remove("visible");
   RESULTADO.innerHTML = "";
   ESTADO.textContent = "Encuadrá el número dentro del recuadro...";
+});
+
+// ---------- Entrada manual (por si la cámara no lo detecta) ----------
+btnManual.addEventListener("click", () => {
+  inputManual.value = "";
+  modalManual.classList.remove("oculto");
+  setTimeout(() => inputManual.focus(), 50);
+});
+
+btnModalCancelar.addEventListener("click", () => {
+  modalManual.classList.add("oculto");
+});
+
+function confirmarMontoManual() {
+  const eur = parseFloat(inputManual.value);
+  if (isNaN(eur) || eur <= 0) {
+    inputManual.focus();
+    return;
+  }
+  modalManual.classList.add("oculto");
+  ultimoMontoValido = eur;
+  congelado = true;
+  OVERLAY.classList.add("congelado");
+  btnCongelar.classList.add("oculto");
+  btnCerrar.classList.add("visible");
+  ESTADO.textContent = "";
+  mostrarConversion(eur);
+}
+
+btnModalOk.addEventListener("click", confirmarMontoManual);
+inputManual.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") confirmarMontoManual();
 });
 
 // ---------- Service worker (permite abrir la app sin internet) ----------

@@ -139,3 +139,69 @@ html, body {
   border-radius: 999px;
   margin-bottom: 6px;
 }
+
+#btn-manual {
+  position: absolute;
+  left: 16px;
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid #ffd400;
+  background: #000;
+  color: #ffd400;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+}
+
+#modal-manual {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+#modal-manual.oculto { display: none; }
+
+#modal-contenido {
+  background: white;
+  color: #1a1a1a;
+  border-radius: 16px;
+  padding: 24px;
+  width: 85%;
+  max-width: 340px;
+}
+#modal-contenido label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+#modal-contenido input {
+  width: 100%;
+  padding: 14px;
+  font-size: 22px;
+  border-radius: 10px;
+  border: 1px solid #cbd2d9;
+  margin-bottom: 16px;
+}
+#modal-botones {
+  display: flex;
+  gap: 10px;
+}
+#modal-botones button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+#btn-modal-ok { background: #000; color: #ffd400; }
+#btn-modal-cancelar { background: #eef2f7; color: #333; }

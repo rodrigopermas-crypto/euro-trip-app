@@ -4,6 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
 <title>Conversor de tickets</title>
+<link rel="manifest" href="/manifest.json" />
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
+<meta name="theme-color" content="#000000" />
 <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
@@ -19,6 +23,21 @@
     <div id="guia"></div>
 
     <button id="btn-cerrar" title="Volver a la cámara en vivo">✕</button>
+
+    <button id="btn-manual" title="Escribir el monto a mano">
+      <span>123</span>
+    </button>
+
+    <div id="modal-manual" class="oculto">
+      <div id="modal-contenido">
+        <label for="input-manual">Monto en euros (€)</label>
+        <input type="number" id="input-manual" inputmode="decimal" step="0.01" min="0" placeholder="0.00" autofocus />
+        <div id="modal-botones">
+          <button id="btn-modal-cancelar" class="secundario">Cancelar</button>
+          <button id="btn-modal-ok">Convertir</button>
+        </div>
+      </div>
+    </div>
 
     <div id="overlay">
       <div id="estado" class="muted">Iniciando cámara...</div>

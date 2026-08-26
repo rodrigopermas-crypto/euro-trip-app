@@ -7,8 +7,11 @@
 // primero (para traer el precio del día), y si no hay señal, usa la
 // última que quedó guardada en el celular.
 
-const CACHE_NAME = "gastos-europa-v4";
-const ARCHIVOS_BASE = ["/", "/style.css", "/app.js", "/sw.js", "/fondo.svg"];
+const CACHE_NAME = "gastos-europa-v5";
+const ARCHIVOS_BASE = [
+  "/", "/style.css", "/app.js", "/sw.js", "/fondo.svg",
+  "/manifest.json", "/icon-192.png", "/icon-512.png",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
