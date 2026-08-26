@@ -76,14 +76,13 @@ async function analizarFrame() {
   if (!video.videoWidth) return;
   procesando = true;
 
-  // Recortamos siempre la misma zona proporcional del video (coincide con
-  // el recuadro que se ve en pantalla: left 8%, ancho 84%, top 38%, alto 18%).
-  // Pedimos la cámara con una resolución que coincide con la pantalla del
-  // celular, así este recorte por porcentaje queda alineado con lo que se ve.
-  const srcX = video.videoWidth * 0.08;
-  const srcY = video.videoHeight * 0.38;
-  const srcW = video.videoWidth * 0.84;
-  const srcH = video.videoHeight * 0.18;
+  // Recortamos siempre la misma zona proporcional del video (un poco más
+  // generosa que el recuadro que se ve en pantalla, para tolerar pequeños
+  // desfasajes de encuadre y que aun así detecte el número).
+  const srcX = video.videoWidth * 0.04;
+  const srcY = video.videoHeight * 0.32;
+  const srcW = video.videoWidth * 0.92;
+  const srcH = video.videoHeight * 0.28;
 
   // Downscale para que el OCR sea rápido, manteniendo buen detalle
   const escalaSalida = Math.min(2, 700 / srcW);
