@@ -10,6 +10,10 @@ html, body {
   position: relative;
   width: 100vw;
   height: 100vh;
+  background-color: #fa7d68;
+  background-image: url('/fondo.svg');
+  background-size: cover;
+  background-position: center;
 }
 
 #video {
@@ -18,6 +22,10 @@ html, body {
   object-fit: cover;
   display: block;
   background: #000;
+  /* Solo se ve la cámara adentro del recuadro (misma zona que analiza el
+     OCR): top 32%, alto 28%, margen izq/der 4%. El resto de la pantalla
+     deja ver el fondo decorativo de atrás. */
+  clip-path: inset(32% 4% 40% 4% round 14px);
 }
 
 #cotizacion-bar {
@@ -30,9 +38,11 @@ html, body {
   gap: 20px;
   padding: 10px 12px calc(10px + env(safe-area-inset-top)) 12px;
   padding-top: calc(env(safe-area-inset-top) + 10px);
-  background: linear-gradient(rgba(0,0,0,0.6), transparent);
+  background: linear-gradient(rgba(0,0,0,0.55), transparent);
   color: white;
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
 }
 
 #overlay {
@@ -41,7 +51,7 @@ html, body {
   right: 0;
   bottom: 0;
   padding: 20px 16px calc(24px + env(safe-area-inset-bottom)) 16px;
-  background: linear-gradient(transparent, rgba(0,0,0,0.75) 40%);
+  background: linear-gradient(transparent, rgba(0,0,0,0.5) 25%, rgba(0,0,0,0.7) 100%);
   color: white;
   text-align: center;
 }
@@ -64,9 +74,9 @@ html, body {
   right: 4%;
   top: 32%;
   height: 28%;
-  border: 3px solid rgba(255,255,255,0.85);
-  border-radius: 12px;
-  box-shadow: 0 0 0 999px rgba(0,0,0,0.35);
+  border: 4px solid rgba(255,255,255,0.9);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
   pointer-events: none;
 }
 #guia::before {
