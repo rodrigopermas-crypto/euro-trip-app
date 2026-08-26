@@ -121,12 +121,14 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const ext = path.extname(filePath);
-    const headers = { "Content-Type": MIME[ext] || "application/octet-stream" };
-    // El sw.js nunca se debe cachear a nivel HTTP, para que el navegador
-    // siempre chequee si hay una versión nueva.
-    if (filePath.endsWith("sw.js")) {
-      headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
-    }
+    const headers = {
+      "Content-Type": MIME[ext] || "application/octet-stream",
+      // Nunca cachear a nivel HTTP: el navegador siempre tiene que pedir
+      // la versión más nueva. La caché "offline" la maneja el service
+      // worker por separado, esto es solo para evitar confusiones al
+      // actualizar la app durante las pruebas.
+      "Cache-Control": "no-cache, no-store, must-revalidate",
+    };
     res.writeHead(200, headers);
     res.end(content);
   });
