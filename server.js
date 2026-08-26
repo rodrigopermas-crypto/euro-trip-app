@@ -121,7 +121,13 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const ext = path.extname(filePath);
-    res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
+    const headers = { "Content-Type": MIME[ext] || "application/octet-stream" };
+    // El sw.js nunca se debe cachear a nivel HTTP, para que el navegador
+    // siempre chequee si hay una versión nueva.
+    if (filePath.endsWith("sw.js")) {
+      headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
+    }
+    res.writeHead(200, headers);
     res.end(content);
   });
 });
