@@ -1,6 +1,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   height: 100%;
+  height: 100dvh;
   background: #000;
   font-family: -apple-system, system-ui, Segoe UI, Roboto, sans-serif;
   overflow: hidden;
@@ -10,6 +11,7 @@ html, body {
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: 100dvh; /* altura real visible del navegador, descontando sus barras */
   background-color: #fa7d68;
   background-image: url('/fondo.svg');
   background-size: cover;
